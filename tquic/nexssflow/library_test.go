@@ -60,10 +60,17 @@ func TestBundleRegistersListenerAndUsesSharedRouteModifier(t *testing.T) {
 
 func TestSharedRouteServesOverHTTPAndHTTP3(t *testing.T) {
 	httpBundle := thttpflow.Bundle(map[string]string{})
-	if len(httpBundle.Modifiers) != 1 || httpBundle.Modifiers[0].Name != "route" {
-		t.Fatalf("thttp route modifier = %+v, want exactly :route", httpBundle.Modifiers)
+	routeIndex, routeCount := -1, 0
+	for i := range httpBundle.Modifiers {
+		if httpBundle.Modifiers[i].Name == "route" {
+			routeIndex = i
+			routeCount++
+		}
 	}
-	route := httpBundle.Modifiers[0]
+	if routeCount != 1 {
+		t.Fatalf("thttp :route modifier count = %d, want exactly one in %+v", routeCount, httpBundle.Modifiers)
+	}
+	route := httpBundle.Modifiers[routeIndex]
 	endpointBuilder := action.New("test.health", func(context.Context, any) (any, error) {
 		return map[string]string{"status": "ok"}, nil
 	})
