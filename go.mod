@@ -3,10 +3,10 @@ module github.com/nexssp/transportquic
 go 1.27.5
 
 require (
-	github.com/nexssp/flow v0.128.0
-	github.com/nexssp/kernel v1.1.1
-	github.com/nexssp/transport v0.27.0
-	github.com/quic-go/quic-go v0.66.0
+	github.com/nexssp/flow v0.133.0
+	github.com/nexssp/kernel v1.1.2
+	github.com/nexssp/transport v0.38.1
+	github.com/quic-go/quic-go v0.67.0
 )
 
 require (
